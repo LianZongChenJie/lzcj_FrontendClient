@@ -43,28 +43,31 @@ onMounted(loadCulture)
 </script>
 
 <template>
-  <section id="company-culture" class="relative py-16 lg:py-24 bg-white overflow-hidden">
-    <!-- 背景装饰 -->
-    <div class="absolute inset-0 tech-dots-light"></div>
-    <div class="absolute -top-24 right-0 w-80 h-80 rounded-full bg-primary-100/60 blur-3xl"></div>
-    <div class="absolute -bottom-24 left-0 w-80 h-80 rounded-full bg-cyan-100/50 blur-3xl"></div>
+  <section
+    id="company-culture"
+    class="relative py-16 lg:py-24 bg-deep-space overflow-hidden"
+  >
+    <!-- 背景装饰（深空网格 + 低饱和光斑） -->
+    <div class="absolute inset-0 tech-grid-dark opacity-60"></div>
+    <div class="absolute -top-24 right-0 w-80 h-80 rounded-full bg-primary-500/15 blur-3xl"></div>
+    <div class="absolute -bottom-24 left-0 w-80 h-80 rounded-full bg-cyan-400/10 blur-3xl"></div>
 
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <SectionTitle title="企业文化" subtitle="我们的精神内核与行为准则" />
+      <SectionTitle title="企业文化" subtitle="我们的精神内核与行为准则" variant="dark" />
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         <div
           v-for="item in cultureItems"
           :key="item.key"
-          class="group text-center p-8 rounded-2xl grad-border tech-corner tech-corner-hover hover:shadow-glow transition-all duration-300 hover:-translate-y-1"
+          class="group text-center p-8 rounded-2xl bg-white/[0.07] border border-white/15 tech-corner tech-corner-hover hover:bg-white/[0.12] hover:shadow-glow transition-all duration-300 hover:-translate-y-1"
         >
           <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-gradient-to-br from-primary-500 to-cyan-400 flex items-center justify-center shadow-glow group-hover:shadow-glow-lg transition-shadow duration-300">
             <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" :d="item.icon" />
             </svg>
           </div>
-          <h3 class="text-xl font-bold text-gray-800 mb-3">{{ item.title }}</h3>
-          <p class="text-gray-600 leading-relaxed">{{ item.content }}</p>
+          <h3 class="text-xl font-bold text-white mb-3">{{ item.title }}</h3>
+          <p class="text-gray-400 leading-relaxed">{{ item.content }}</p>
         </div>
       </div>
     </div>

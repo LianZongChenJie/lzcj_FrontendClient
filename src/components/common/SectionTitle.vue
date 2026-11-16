@@ -1,8 +1,12 @@
 <script setup lang="ts">
-defineProps<{
-  title: string
-  subtitle?: string
-}>()
+withDefaults(
+  defineProps<{
+    title: string
+    subtitle?: string
+    variant?: 'light' | 'dark'
+  }>(),
+  { variant: 'light' }
+)
 </script>
 
 <template>
@@ -14,13 +18,17 @@ defineProps<{
       <span class="h-px w-12 bg-gradient-to-l from-transparent to-primary-400/70"></span>
     </div>
 
-    <h2 class="text-2xl sm:text-3xl font-bold tracking-wide text-gray-800">
+    <h2
+      class="text-2xl sm:text-3xl font-bold tracking-wide"
+      :class="variant === 'dark' ? 'text-white' : 'text-gray-800'"
+    >
       {{ title }}
     </h2>
 
     <p
       v-if="subtitle"
-      class="mt-3 max-w-2xl mx-auto text-sm sm:text-base tracking-wider text-gray-500"
+      class="mt-3 max-w-2xl mx-auto text-sm sm:text-base tracking-wider"
+      :class="variant === 'dark' ? 'text-gray-400' : 'text-gray-500'"
     >
       {{ subtitle }}
     </p>

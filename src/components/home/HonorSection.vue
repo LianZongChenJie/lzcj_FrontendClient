@@ -41,13 +41,14 @@ function openViewer(src: string) {
 </script>
 
 <template>
-  <section id="honors" class="relative py-16 lg:py-24 bg-white overflow-hidden">
-    <!-- 背景装饰 -->
-    <div class="absolute inset-0 tech-grid-light"></div>
-    <div class="absolute -top-24 right-1/4 w-80 h-80 rounded-full bg-primary-100/50 blur-3xl"></div>
+  <section id="honors" class="relative py-16 lg:py-24 bg-ink-950 overflow-hidden">
+    <!-- 背景装饰（深空网格 + 低饱和光斑） -->
+    <div class="absolute inset-0 tech-grid-dark opacity-50"></div>
+    <div class="absolute -top-24 right-1/4 w-80 h-80 rounded-full bg-primary-500/10 blur-3xl"></div>
+    <div class="absolute -bottom-24 left-1/4 w-80 h-80 rounded-full bg-cyan-400/10 blur-3xl"></div>
 
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <SectionTitle title="资质荣誉" subtitle="权威认证，行业认可" />
+      <SectionTitle title="资质荣誉" subtitle="权威认证，行业认可" variant="dark" />
 
       <TabFilter v-model="activeTab" :tabs="tabs" />
 

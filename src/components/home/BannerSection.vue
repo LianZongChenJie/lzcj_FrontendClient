@@ -60,7 +60,7 @@ onUnmounted(() => {
 <template>
   <section
     id="banner"
-    class="relative h-[500px] sm:h-[600px] lg:h-[700px] overflow-hidden bg-ink-950"
+    class="relative h-[500px] sm:h-[600px] lg:h-[700px] overflow-hidden bg-ink-950 -mt-[72px]"
   >
     <!-- Banner Slides -->
     <div
@@ -113,7 +113,7 @@ onUnmounted(() => {
                 v-if="banner.subtitle"
                 class="text-base sm:text-lg lg:text-xl text-white/90 animate-slide-up"
               >
-                {{ banner.subtitle }}<span class="inline-block w-[2px] h-[1em] ml-1.5 bg-cyan-300 align-middle animate-blink shadow-glow-sm"></span>
+                {{ banner.subtitle }}
               </div>
 
               <!-- 底部流动光线 -->

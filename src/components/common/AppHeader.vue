@@ -108,7 +108,7 @@ onUnmounted(() => {
     :class="
       isScrolled
         ? 'glass-dark border-b border-cyan-400/10 shadow-lg shadow-black/30'
-        : 'bg-gradient-to-b from-ink-950/80 via-ink-950/30 to-transparent'
+        : 'bg-gradient-to-b from-ink-950/70 via-ink-950/20 to-transparent'
     "
   >
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

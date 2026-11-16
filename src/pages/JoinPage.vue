@@ -4,6 +4,7 @@ import type { Job, BranchContact } from '@/types'
 import { cmsApi } from '@/api/cms'
 import CareerSection from '@/components/join/CareerSection.vue'
 import ContactSection from '@/components/join/ContactSection.vue'
+import PageHero from '@/components/common/PageHero.vue'
 
 const jobs = ref<Job[]>([])
 const contacts = ref<BranchContact[]>([])
@@ -27,6 +28,11 @@ onMounted(loadJoinData)
 
 <template>
   <div>
+    <PageHero
+      overline="JOIN US"
+      title="加入我们"
+      subtitle="人才招聘 · 四地分公司"
+    />
     <CareerSection :jobs="jobs" />
     <ContactSection :contacts="contacts" />
   </div>

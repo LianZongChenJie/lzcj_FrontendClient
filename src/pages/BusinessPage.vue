@@ -5,6 +5,7 @@ import { cmsApi } from '@/api/cms'
 import ProductSection from '@/components/business/ProductSection.vue'
 import SolutionSection from '@/components/business/SolutionSection.vue'
 import TechServiceSection from '@/components/business/TechServiceSection.vue'
+import PageHero from '@/components/common/PageHero.vue'
 
 const selfProducts = ref<Product[]>([])
 const agentProducts = ref<Product[]>([])
@@ -47,6 +48,11 @@ onMounted(() => {
 
 <template>
   <div>
+    <PageHero
+      overline="BUSINESS"
+      title="公司业务"
+      subtitle="自研产品 · 代理产品 · 解决方案 · 技术服务"
+    />
     <ProductSection
       title="自研产品"
       subtitle="核心技术自主研发，打造优质产品"
