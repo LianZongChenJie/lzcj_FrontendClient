@@ -101,6 +101,11 @@ service.interceptors.response.use(
       message.error(msg)
       return Promise.reject(new Error(msg))
     } else {
+      // CMS 公开接口：将 http:// 图片地址统一升级为 https://
+      // 消除 https 页面下的混合内容警告，同时省掉每次图片请求都触发的 301 跳转
+      if (response.config.url?.includes('/cms/api')) {
+        return upgradeCmsImageUrls(data)
+      }
       return data
     }
   },
@@ -118,6 +123,30 @@ service.interceptors.response.use(
     return Promise.reject(error)
   }
 )
+
+/**
+ * CMS 文件服务地址协议升级：http:// -> https://
+ * 仅匹配 admin 文件域名（CMS 上传图片实际存放处），避免误伤其它 http 资源。
+ * 后台返回的图片 URL 仍是 http，由前端统一升级，浏览器直接请求 https，少一跳 301。
+ */
+const CMS_FILE_HOST = 'http://admin.bjlianzong.com'
+
+function upgradeCmsImageUrls(data: any): any {
+  if (typeof data === 'string') {
+    return data.startsWith(CMS_FILE_HOST) ? 'https://' + data.slice(CMS_FILE_HOST.length) : data
+  }
+  if (Array.isArray(data)) {
+    return data.map((item) => upgradeCmsImageUrls(item))
+  }
+  if (data && typeof data === 'object') {
+    const result: Record<string, any> = {}
+    for (const key of Object.keys(data)) {
+      result[key] = upgradeCmsImageUrls(data[key])
+    }
+    return result
+  }
+  return data
+}
 
 const handleAuthorized = () => {
   removeToken()

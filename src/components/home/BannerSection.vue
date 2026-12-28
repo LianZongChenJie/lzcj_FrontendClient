@@ -5,22 +5,34 @@ import { cmsApi } from '@/api/cms'
 
 const banners = ref<BannerItem[]>([])
 const currentIndex = ref(0)
+// 记录已加载过图片的页码：首屏只请求第一张 Banner，切换时再按需加载其余图片，避免一次性下载全部大图
+const loadedIndexes = ref<Set<number>>(new Set([0]))
 let timer: ReturnType<typeof setInterval> | null = null
+
+function markLoaded(index: number) {
+  if (loadedIndexes.value.has(index)) return
+  const next = new Set(loadedIndexes.value)
+  next.add(index)
+  loadedIndexes.value = next
+}
 
 function next() {
   const len = banners.value.length
   if (!len) return
   currentIndex.value = (currentIndex.value + 1) % len
+  markLoaded(currentIndex.value)
 }
 
 function prev() {
   const len = banners.value.length
   if (!len) return
   currentIndex.value = (currentIndex.value - 1 + len) % len
+  markLoaded(currentIndex.value)
 }
 
 function goTo(index: number) {
   currentIndex.value = index
+  markLoaded(index)
 }
 
 function startAutoplay() {
@@ -83,7 +95,7 @@ onUnmounted(() => {
           class="absolute inset-0"
         >
           <img
-            :src="banner.image"
+            :src="loadedIndexes.has(index) ? banner.image : undefined"
             :alt="banner.title"
             class="w-full h-full object-cover"
           />
