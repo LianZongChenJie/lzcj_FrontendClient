@@ -10,7 +10,41 @@ const isExpanded = ref(false)
 const showImageViewer = ref(false)
 const currentImage = ref('')
 
-const paragraphs = computed(() => (intro.value.description || '').split('\n\n'))
+/** 折叠状态下最多展示的段落数 */
+const COLLAPSED_PARAGRAPH_COUNT = 1
+
+/**
+ * 将公司介绍文本拆分为段落列表：
+ * 1. 优先按空行分段（兼容 Windows 的 \r\n\r\n）；
+ * 2. 若整段文本没有空行，退化为按单个换行分段；
+ * 3. 过滤空白段落。
+ * 后台文本框录入时常以单个回车分段，此处的兼容保证「查看更多/收起」始终有效。
+ */
+const paragraphs = computed(() => {
+  const text = (intro.value.description || '').trim()
+  if (!text) return []
+  let list = text
+    .split(/(?:\r?\n){2,}/)
+    .map((item) => item.trim())
+    .filter(Boolean)
+  if (list.length <= 1) {
+    list = text
+      .split(/\r?\n/)
+      .map((item) => item.trim())
+      .filter(Boolean)
+  }
+  return list
+})
+
+/** 当前实际渲染的段落（折叠时只取前 N 段） */
+const visibleParagraphs = computed(() =>
+  isExpanded.value
+    ? paragraphs.value
+    : paragraphs.value.slice(0, COLLAPSED_PARAGRAPH_COUNT)
+)
+
+/** 段落多于 1 段时才需要展示「查看更多/收起」按钮 */
+const canToggle = computed(() => paragraphs.value.length > COLLAPSED_PARAGRAPH_COUNT)
 
 /** 从 CMS 接口加载公司介绍 */
 async function loadCompanyIntro() {
@@ -73,10 +107,11 @@ onMounted(() => {
           </div>
 
           <div class="text-gray-600 leading-relaxed space-y-4">
-            <p v-for="(p, index) in (isExpanded ? paragraphs : paragraphs.slice(0, 1))" :key="index">{{ p }}</p>
+            <p v-for="(p, index) in visibleParagraphs" :key="index">{{ p }}</p>
           </div>
 
           <button
+            v-if="canToggle"
             class="mt-6 px-6 py-2.5 bg-gradient-to-r from-primary-600 to-cyan-500 hover:from-primary-500 hover:to-cyan-400 text-white rounded-lg text-sm font-medium tracking-wider shadow-glow-sm hover:shadow-glow transition-all duration-300"
             @click="isExpanded = !isExpanded"
           >

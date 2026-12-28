@@ -28,11 +28,7 @@ onMounted(loadJoinData)
 
 <template>
   <div>
-    <PageHero
-      overline="JOIN US"
-      title="加入我们"
-      subtitle="人才招聘 · 四地分公司"
-    />
+    <PageHero overline="JOIN US" title="加入我们" subtitle="联纵宸捷 · 人才招聘" />
     <CareerSection :jobs="jobs" />
     <ContactSection :contacts="contacts" />
   </div>

@@ -31,3 +31,6 @@ dist-ssr
 # Temporary build artifacts
 dist.zip
 photo-*.jpeg
+
+# Legacy site backup
+old/

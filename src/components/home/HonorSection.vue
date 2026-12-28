@@ -82,7 +82,7 @@ function openViewer(src: string) {
           </div>
           <div class="p-4 border-t border-primary-100/60 bg-gray-50/60">
             <h3 class="font-semibold text-gray-800 text-sm mb-1">{{ honor.name }}</h3>
-            <p class="text-gray-400 text-xs font-mono">{{ honor.date }}年</p>
+            <p v-if="honor.date" class="text-gray-400 text-xs font-mono">{{ honor.date }}年</p>
           </div>
         </div>
       </div>

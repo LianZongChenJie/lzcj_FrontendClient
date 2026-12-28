@@ -88,7 +88,7 @@ function openImageViewer(src: string) {
         <img
           :src="currentProduct.image"
           :alt="currentProduct.name"
-          class="w-full h-48 object-cover rounded-lg mb-4 ring-1 ring-primary-100"
+          class="w-full max-h-[420px] object-contain rounded-lg mb-4 ring-1 ring-primary-100 bg-slate-50"
         />
         <p class="text-gray-600 leading-relaxed mb-4">{{ currentProduct.description }}</p>
 

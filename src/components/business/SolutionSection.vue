@@ -83,7 +83,7 @@ function openDetail(solution: Solution) {
         <img
           :src="currentSolution.image"
           :alt="currentSolution.name"
-          class="w-full h-48 object-cover rounded-lg mb-4 ring-1 ring-primary-100"
+          class="w-full max-h-[420px] object-contain rounded-lg mb-4 ring-1 ring-primary-100 bg-slate-50"
         />
         <div class="mb-4">
           <span class="inline-block px-3 py-1 bg-primary-50 text-primary-600 text-xs font-medium rounded-full border border-primary-100">
