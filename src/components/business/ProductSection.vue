@@ -49,7 +49,7 @@ function openImageViewer(src: string) {
           class="group rounded-xl overflow-hidden border border-gray-100 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-primary-200 hover:shadow-glow tech-corner tech-corner-hover"
         >
           <!-- 产品图片 -->
-          <div class="relative aspect-[3/2] overflow-hidden cursor-pointer" @click="openImageViewer(product.image)">
+          <div class="relative aspect-[16/9] overflow-hidden cursor-pointer" @click="openImageViewer(product.image)">
             <img
               :src="product.image"
               :alt="product.name"

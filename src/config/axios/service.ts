@@ -101,6 +101,11 @@ service.interceptors.response.use(
       message.error(msg)
       return Promise.reject(new Error(msg))
     } else {
+      // CMS 公开接口：归一化后端返回的图片地址为公网 https 地址
+      // 避免 http 混合内容被浏览器升级为不可解析的 https://admin-api
+      if (response.config.url?.includes('/cms/api')) {
+        return normalizeCmsImageUrls(data)
+      }
       return data
     }
   },
@@ -118,6 +123,52 @@ service.interceptors.response.use(
     return Promise.reject(error)
   }
 )
+
+/**
+ * CMS 文件服务地址归一化：
+ * - 后台可能返回 http://admin.bjlianzong.com/admin-api/infra/file/... 或内部服务名 http://admin-api/infra/file/...
+ * - 统一重写为 https://admin.bjlianzong.com/admin-api/infra/file/...，避免 http 混合内容被浏览器
+ *   自动升级为无法解析的 https://admin-api/...，同时省掉 301 跳转
+ * - 其它外部图片地址（如 unsplash）保持不变
+ */
+const CMS_PUBLIC_ORIGIN = 'https://admin.bjlianzong.com'
+const CMS_FILE_URL_PATTERN =
+  /^(?:https?:)?\/\/(?:admin\.bjlianzong\.com|admin-api)(\/(?:admin-api\/)?infra\/file\/.*)$/i
+const CMS_HTTP_URL_PATTERN = /^http:\/\/admin\.bjlianzong\.com(\/.*)$/i
+
+function normalizeCmsImageUrl(url: string): string {
+  // 仅文件服务路径需要归一化到公网域名，并补齐内部服务名缺失的 /admin-api 前缀
+  const match = CMS_FILE_URL_PATTERN.exec(url)
+  if (match) {
+    let path = match[1]
+    if (!path.startsWith('/admin-api/')) {
+      path = '/admin-api' + path
+    }
+    return CMS_PUBLIC_ORIGIN + path
+  }
+  if (url.startsWith('/infra/file/')) {
+    return `${CMS_PUBLIC_ORIGIN}/admin-api${url}`
+  }
+  // 其它 admin.bjlianzong.com 链接保持原逻辑：http -> https，避免 301 跳转
+  return url.replace(CMS_HTTP_URL_PATTERN, 'https://admin.bjlianzong.com$1')
+}
+
+function normalizeCmsImageUrls(data: any): any {
+  if (typeof data === 'string') {
+    return normalizeCmsImageUrl(data)
+  }
+  if (Array.isArray(data)) {
+    return data.map((item) => normalizeCmsImageUrls(item))
+  }
+  if (data && typeof data === 'object') {
+    const result: Record<string, any> = {}
+    for (const key of Object.keys(data)) {
+      result[key] = normalizeCmsImageUrls(data[key])
+    }
+    return result
+  }
+  return data
+}
 
 const handleAuthorized = () => {
   removeToken()

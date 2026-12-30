@@ -47,7 +47,7 @@ onMounted(loadNews)
           class="group bg-white rounded-xl overflow-hidden border border-gray-100 hover:border-primary-200 hover:shadow-glow transition-all duration-300 cursor-pointer tech-corner tech-corner-hover"
           @click="openDetail(item)"
         >
-          <div class="relative aspect-[16/10] overflow-hidden">
+          <div class="relative aspect-[16/9] overflow-hidden">
             <img
               :src="item.cover"
               :alt="item.title"

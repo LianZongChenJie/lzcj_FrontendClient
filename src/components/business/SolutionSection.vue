@@ -46,7 +46,7 @@ function openDetail(solution: Solution) {
           class="group bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 hover:border-primary-200 hover:shadow-glow transition-all duration-300 flex flex-col sm:flex-row tech-corner tech-corner-hover"
         >
           <!-- 方案图片 -->
-          <div class="sm:w-2/5 aspect-[3/2] sm:aspect-auto overflow-hidden">
+          <div class="sm:w-2/5 aspect-[16/9] overflow-hidden">
             <img
               :src="solution.image"
               :alt="solution.name"

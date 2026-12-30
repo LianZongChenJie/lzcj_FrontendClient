@@ -1,11 +1,28 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, watch, onMounted, onUnmounted } from 'vue'
 import type { BannerItem } from '@/types'
 import { cmsApi } from '@/api/cms'
 
 const banners = ref<BannerItem[]>([])
 const currentIndex = ref(0)
 let timer: ReturnType<typeof setInterval> | null = null
+
+// 按需加载：只加载当前及已预载的 banner，避免首屏三张图全部并发下载
+const loadedIndexes = ref<Set<number>>(new Set([0]))
+function markLoaded(index: number) {
+  if (loadedIndexes.value.has(index)) return
+  const next = new Set(loadedIndexes.value)
+  next.add(index)
+  loadedIndexes.value = next
+}
+function shouldLoad(index: number) {
+  return loadedIndexes.value.has(index)
+}
+watch(currentIndex, (i) => {
+  markLoaded(i)
+  // 预载下一张，轮播切换时不再等待网络
+  if (banners.value.length > 1) markLoaded((i + 1) % banners.value.length)
+})
 
 function next() {
   const len = banners.value.length
@@ -42,6 +59,13 @@ async function loadBanners() {
   try {
     const res = await cmsApi.getBanners()
     banners.value = res.data || []
+    // 首屏只加载第 1 张；浏览器空闲时预载下一张，避免轮播切换等待
+    if (banners.value.length > 1) {
+      const idle = (window as any).requestIdleCallback
+        ? (cb: () => void) => (window as any).requestIdleCallback(cb)
+        : (cb: () => void) => setTimeout(cb, 1500)
+      idle(() => markLoaded(1 % banners.value.length))
+    }
   } catch (e) {
     console.error('Banner 加载失败', e)
   }
@@ -83,8 +107,10 @@ onUnmounted(() => {
           class="absolute inset-0"
         >
           <img
+            v-if="shouldLoad(index)"
             :src="banner.image"
             :alt="banner.title"
+            :fetchpriority="index === 0 ? 'high' : 'auto'"
             class="w-full h-full object-cover"
           />
           <!-- Overlay：深空渐变 -->
